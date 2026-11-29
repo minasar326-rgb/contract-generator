@@ -140,3 +140,72 @@ html,body{overflow-x:hidden;max-width:100%}
 .sheet.lay3 .tt div{background:var(--c1);color:#fff}
 .sheet.lay3 .value{background:var(--soft);color:var(--ink);border:2px solid var(--c1);box-shadow:none}.sheet.lay3 .value b{color:var(--c1)}
 .sheet.lay3 .foot{background:var(--c1)}
+/* ================= Dark glass dashboard (v3) ================= */
+:root{--ink:#e8fffb;--mut:#a9a3d6;--line:#ffffff22;--p:#6d5ef0;--p2:#a855f7;--glass:#ffffff12;--gb:#ffffff22}
+body{background:#0d0a26;color:var(--ink)}
+.bg{background:radial-gradient(1200px 700px at 85% -10%,#4c1d95 0,transparent 60%),radial-gradient(900px 600px at 0% 100%,#9d174d 0,transparent 60%),linear-gradient(160deg,#0d0a26,#1a1245 55%,#2a1250)}
+.bg i{filter:none;animation:none;opacity:.35;background:radial-gradient(circle,#a78bfa88,transparent 65%)!important}
+.bg i:nth-child(2){background:radial-gradient(circle,#f472b666,transparent 65%)!important}
+.card,.stat,.gc,.modal .box{background:var(--glass);border:1px solid var(--gb);box-shadow:0 12px 40px #0006;color:var(--ink)}
+@media(min-width:700px){.card,.stat,.gc,.modal .box{backdrop-filter:blur(14px)}}
+.card,.stat,.gc{transition:transform .25s,box-shadow .25s,border-color .25s}
+.stat:hover,.gc:hover{transform:translateY(-5px);border-color:#a78bfa88;box-shadow:0 18px 44px #0008}
+.stat{border-top:1px solid var(--gb);position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.18}
+.stat em{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#ffffff18;font-size:20px;margin-bottom:10px}
+.stat b{color:#fff}.stat span{color:var(--mut)}
+.sec{color:#fff}
+/* sidebar layout */
+@media(min-width:900px){
+ body{padding-inline-start:250px}
+ .top{max-width:none;padding:18px 28px;justify-content:flex-end}
+ .top .brand{position:fixed;top:18px;inset-inline-start:18px;width:214px;z-index:30}
+ .tabs{position:fixed;top:92px;bottom:18px;inset-inline-start:18px;width:214px;flex-direction:column;gap:6px;padding:14px;max-width:none;margin:0;border-radius:22px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(14px);z-index:30;overflow:auto}
+ .tabs button{text-align:start;border-radius:14px;padding:13px 16px;background:transparent;color:var(--mut);display:flex;gap:10px;align-items:center}
+ .tabs button:before{content:"▣";opacity:.7}
+ #nDash:before{content:"◧"}#nNew:before{content:"✚"}#nList:before{content:"☰"}#nSet:before{content:"⚙"}
+ .tabs button:hover{background:#ffffff14;color:#fff;transform:translateX(0)}
+ main{max-width:1180px;padding:0 28px 50px}
+}
+@media(max-width:899px){
+ .tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;margin:0;max-width:none;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0d0a26ee;border-top:1px solid var(--gb);justify-content:space-around;gap:2px;overflow:hidden}
+ .tabs button{flex:1;padding:9px 4px;border-radius:12px;font-size:11.5px;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:normal;line-height:1.2}
+ .tabs button:before{font-size:17px}
+ #nDash:before{content:"◧"}#nNew:before{content:"✚"}#nList:before{content:"☰"}#nSet:before{content:"⚙"}
+ main{padding-bottom:96px}
+}
+.tabs button.on{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 8px 22px #6d5ef055}
+.top h1,.brand h1{color:#fff;background:none;-webkit-text-fill-color:#fff}
+.brand small{color:var(--mut)}
+.logo{background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 8px 24px #6d5ef066;color:#fff}
+.ghost,.btn.ghost2{background:var(--glass);border:1px solid var(--gb);color:var(--ink)}
+.badge.off{background:#fbbf2426;color:#fcd34d}.badge.on{background:#a78bfa26;color:#c4b5fd}
+.hero{background:linear-gradient(120deg,#4f46e5,#a855f7 60%,#db2777);border:1px solid #ffffff30;box-shadow:0 24px 60px #a855f744}
+.btn{background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 8px 22px #6d5ef044}
+.btn.big{background:#fff;color:#4f46e5}.btn.alt{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+input,select,textarea{background:#ffffff10;border:1px solid var(--gb);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#a9a3d688}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{border-color:#a78bfa;box-shadow:0 0 0 4px #a78bfa25}
+input[readonly]{background:#ffffff08;color:var(--mut)}
+label,.seg button{color:var(--ink)}
+.seg{background:#ffffff10}.seg button.on{background:#6d5ef0;color:#fff}
+.lays .lay{background:#ffffff10;color:var(--ink);border-color:var(--gb)}.lays .lay.on{background:#6d5ef033;color:#c4b5fd;border-color:#a78bfa}
+.th.on{border-color:#fff}
+.pvBox{background:#00000033}
+.lt th{background:#ffffff12;color:#c4b5fd}.lt td{border-bottom-color:var(--gb);color:var(--ink)}.lt tr:hover td{background:#ffffff0c}
+.pill{background:#6d5ef033;color:#c4b5fd}
+.hint,.empty,small{color:var(--mut)}
+.charts{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:18px}
+.gc{border-radius:var(--r);padding:18px}
+.bars{width:100%;height:170px;display:block}
+.bars .bar{fill:url(#none);fill:#a78bfa;opacity:.9;transform-origin:bottom;transform-box:fill-box;animation:grow .7s both ease-out}
+.bars .bar:nth-of-type(odd){fill:#f472b6}
+.bars text{fill:var(--mut);font-size:9px}
+@keyframes grow{from{transform:scaleY(.05);opacity:0}}
+.donw{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.don{width:150px;height:150px}.dt{fill:#fff;font-size:22px;font-weight:900}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}.leg b{color:#fff;margin-inline-start:6px}
+@media(max-width:700px){.charts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px){.top .brand{flex-wrap:nowrap;gap:10px}.top .brand h1{font-size:17px;white-space:nowrap}.top .brand small{display:none}.top .brand .logo{flex:none;width:42px;height:42px}}
+.sheet,.sheet *{color-scheme:light}

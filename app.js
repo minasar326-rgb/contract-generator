@@ -99,9 +99,24 @@ function badge(){var b=$('syncBadge');b.className='badge '+(user?'on':'off');b.t
 var LAYS=['كلاسيك ملوّن','أنيق ذهبي','داكن عصري','ناعم'];
 function layoutsUI(){var b=$('layouts');if(!b)return;b.innerHTML='';LAYS.forEach(function(n,i){var e=document.createElement('button');e.type='button';e.className='lay'+(i==curLay?' on':'');e.textContent=n;e.onclick=function(){curLay=i;W('layout',i);layoutsUI();livePreview()};b.appendChild(e)})}
 function themesUI(){layoutsUI();var b=$('themes');b.innerHTML='';THEMES.forEach(function(th,i){var e=document.createElement('div');e.className='th'+(i==curTheme?' on':'');e.title=th.n;e.style.background='linear-gradient(120deg,'+th.c1+','+th.c2+' 60%,'+th.c3+')';e.onclick=function(){curTheme=i;W('theme',i);themesUI();livePreview()};b.appendChild(e)})}
-function renderStats(){var a=contracts(),x=t(),m=new Date().toISOString().slice(0,7),tot=a.reduce(function(s,c){return s+Number(c.value||0)},0),vis=a.reduce(function(s,c){return s+(parseInt(c.visits)||0)},0),mo=a.filter(function(c){return (c.created||'').slice(0,7)==m}).length;
+
+function renderCharts(){var a=contracts(),en=lang=='en',now=new Date(),M=[],i;
+ for(i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);M.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:d.toLocaleDateString(en?'en-US':'ar-EG',{month:'short'}),v:0})}
+ a.forEach(function(c){var k=(c.created||c.start||'').slice(0,7);M.forEach(function(m){if(m.k==k)m.v+=Number(c.value||0)})});
+ var mx=Math.max.apply(null,M.map(function(m){return m.v}).concat([1])),bw=100/6,s='<svg viewBox="0 0 300 150" class="bars">';
+ M.forEach(function(m,j){var h=Math.max(m.v?4:2,m.v/mx*110),x=j*50+10;s+='<rect class="bar" x="'+x+'" y="'+(120-h)+'" width="30" height="'+h+'" rx="8" style="animation-delay:'+(j*70)+'ms"/><text x="'+(x+15)+'" y="141" text-anchor="middle">'+m.l+'</text>'});
+ $('barC').innerHTML=s+'</svg>';
+ var td=new Date().toISOString().slice(0,10),act=0,soon=0,exp=0,up=0;
+ a.forEach(function(c){if(c.end&&c.end<td)exp++;else if(c.start&&c.start>td)up++;else{var dd=c.end?(new Date(c.end)-new Date(td))/864e5:999;if(dd<=30)soon++;else act++}});
+ var L=en?['Active','Ending soon','Upcoming','Expired']:['ساري','ينتهي قريباً','قادم','منتهي'],C=['#a78bfa','#fbbf24','#f472b6','#f87171'],V=[act,soon,up,exp],T=V.reduce(function(p,q){return p+q},0),R=44,CI=2*Math.PI*R,off=0;
+ var ds='<div class="donw"><svg viewBox="0 0 120 120" class="don"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#ffffff14" stroke-width="16"/>';
+ if(T)V.forEach(function(v,j){if(!v)return;var len=v/T*CI;ds+='<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+C[j]+'" stroke-width="16" stroke-dasharray="'+len+' '+(CI-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 60 60)"/>';off+=len});
+ ds+='<text x="60" y="66" text-anchor="middle" class="dt">'+T+'</text></svg><ul class="leg">'+L.map(function(n,j){return'<li><i style="background:'+C[j]+'"></i>'+n+' <b>'+V[j]+'</b></li>'}).join('')+'</ul></div>';
+ $('donC').innerHTML=ds;
+ $('chT1').textContent=en?'Contract value · last 6 months':'قيمة العقود · آخر 6 أشهر';$('chT2').textContent=en?'Contract status':'حالة العقود'}
+function renderStats(){renderCharts();var a=contracts(),x=t(),m=new Date().toISOString().slice(0,7),tot=a.reduce(function(s,c){return s+Number(c.value||0)},0),vis=a.reduce(function(s,c){return s+(parseInt(c.visits)||0)},0),mo=a.filter(function(c){return (c.created||'').slice(0,7)==m}).length;
  var cs=['#4f46e5','#f59e0b','#10b981','#ec4899'],v=[a.length,fmtNum(tot),mo,vis];
- $('stats').innerHTML=x.st.map(function(n,i){return'<div class="stat" style="--c:'+cs[i]+'"><b>'+v[i]+'</b><span>'+n+'</span></div>'}).join('')}
+ $('stats').innerHTML=x.st.map(function(n,i){return'<div class="stat" style="--c:'+cs[i]+'"><em>'+['📄','💰','📅','🔧'][i]+'</em><b>'+v[i]+'</b><span>'+n+'</span></div>'}).join('')}
 function rows(a){var x=t();return a.length?'<table class="lt"><tr>'+x.cols.map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr>'+a.map(function(d){return'<tr><td><span class="pill">'+esc(d.no||'')+'</span></td><td>'+esc(d.clientName||'-')+'</td><td>'+esc(d.service)+'</td><td><b>'+esc(fmtNum(d.value)+' '+d.cur)+'</b></td><td>'+esc(d.start+' → '+d.end)+'</td><td style="white-space:nowrap"><button class="btn sm" data-dl="'+d.id+'">'+x.dl+'</button> <button class="btn sm alt" data-ed="'+d.id+'">'+x.edit+'</button> <button class="btn sm red" data-del="'+d.id+'">'+x.del+'</button></td></tr>'}).join('')+'</table>':'<div class="empty">'+x.noList+'</div>'}
 function renderAll(){renderStats();var a=contracts();$('recent').innerHTML='<div class="card">'+rows(a.slice(0,5))+'</div>';renderList();themesUI();livePreview();loadSettings()}
 function renderList(){var q=($('q').value||'').toLowerCase(),a=contracts().filter(function(c){return !q||JSON.stringify(c).toLowerCase().indexOf(q)>-1});$('listBox').innerHTML=rows(a)}
