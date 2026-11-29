@@ -2,43 +2,85 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منشئ العقود | Contract Generator</title>
+<title>منشئ العقود الاحترافي | Contract Studio</title>
+<meta name="theme-color" content="#4f46e5">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1 id="appTitle">منشئ العقود</h1>
-<button id="langBtn">English</button></header>
-<nav><button data-t="new" class="on" id="nNew">عقد جديد</button><button data-t="list" id="nList">العقود المحفوظة</button><button data-t="set" id="nSet">بيانات المؤسسة</button></nav>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="brand"><span class="logo">✦</span><div><h1 id="appTitle">استوديو العقود</h1><small id="appSub">أنشئ عقداً احترافياً في دقيقة</small></div></div>
+  <div class="tools">
+    <span id="syncBadge" class="badge off">● محلي</span>
+    <button id="authBtn" class="ghost">☁ تسجيل الدخول للمزامنة</button>
+    <button id="langBtn" class="ghost">English</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="dash" class="on" id="nDash">لوحة التحكم</button>
+  <button data-t="new" id="nNew">+ عقد جديد</button>
+  <button data-t="list" id="nList">العقود المحفوظة</button>
+  <button data-t="set" id="nSet">بيانات المؤسسة</button>
+</nav>
 <main>
-<section class="tab on" id="t-new">
- <form id="f" autocomplete="off"><div class="grid">
-  <div><label id="lCN">اسم العميل <small id="o1">(اختياري)</small></label><input id="clientName"></div>
-  <div><label id="lCP">رقم الجوال <small id="o2">(اختياري)</small></label><input id="clientPhone" inputmode="tel"></div>
-  <div><label id="lCE">البريد الإلكتروني <small id="o3">(اختياري)</small></label><input id="clientEmail" type="email"></div>
-  <div><label id="lReg">الرقم الموحد (السجل)</label><input id="reg"></div>
-  <div><label id="lSD">تاريخ بداية العقد</label><input id="start" type="date"></div>
-  <div><label id="lED">تاريخ نهاية العقد</label><input id="end" type="date"></div>
-  <div><label id="lSv">اسم الخدمة</label><input id="service"></div>
-  <div><label id="lVal">قيمة الخدمة</label><div class="row"><input id="value" type="number" min="0" step="any"><input id="cur" style="width:90px" value="ر.س"></div></div>
-  <div><label id="lVis">عدد الزيارات</label><div class="row"><input id="visits" type="number" min="0" style="flex:1"><select id="visitUnit" style="flex:1"></select></div></div>
-  <div><label id="lCL">لغة العقد</label><select id="clang"><option value="ar">عربي</option><option value="en">English</option><option value="both">عربي + English</option></select></div>
-  <div class="full"><label id="lTerms">بنود العقد</label><textarea id="terms"></textarea></div>
- </div>
- <div class="actions"><button type="button" class="btn alt" id="bPrev">معاينة</button><button type="submit" class="btn" id="bSave">حفظ العقد (PDF)</button><button type="reset" class="btn gray" id="bReset">مسح</button></div>
- </form>
- <div class="preview" id="prevBox" hidden></div>
+<section class="tab on" id="t-dash">
+  <div class="hero"><div><h2 id="heroT">أهلاً بك 👋</h2><p id="heroP">أنشئ، احفظ، وحمّل عقودك بصيغة PDF بتصميم أنيق وألوان تختارها بنفسك.</p><button class="btn big" id="heroBtn">+ إنشاء عقد جديد</button></div><div class="heroArt"><div class="paper"><b></b><b></b><b></b><b class="s"></b></div><div class="paper p2"><b></b><b></b><b class="s"></b></div></div></div>
+  <div class="stats" id="stats"></div>
+  <h3 class="sec" id="recentT">آخر العقود</h3><div id="recent"></div>
 </section>
-<section class="tab" id="t-list"><div id="listBox"></div></section>
-<section class="tab" id="t-set"><div class="grid">
+
+<section class="tab" id="t-new"><div class="split">
+ <form id="f" autocomplete="off" class="card">
+  <h3 class="sec" id="fT">بيانات العقد</h3>
+  <div class="grid">
+   <div><label id="lCN">اسم العميل <small>(اختياري)</small></label><input id="clientName"></div>
+   <div><label id="lCP">رقم الجوال <small>(اختياري)</small></label><input id="clientPhone" inputmode="tel"></div>
+   <div class="full"><label id="lCE">البريد الإلكتروني <small>(اختياري)</small></label><input id="clientEmail" type="email"></div>
+   <div><label id="lReg">الرقم الموحد (السجل) *</label><input id="reg"></div>
+   <div><label id="lNo">رقم العقد</label><input id="no" readonly></div>
+   <div><label id="lSD">تاريخ بداية العقد *</label><input id="start" type="date"></div>
+   <div><label id="lED">تاريخ نهاية العقد *</label><input id="end" type="date"></div>
+   <div class="full"><label id="lSv">اسم الخدمة *</label><input id="service"></div>
+   <div><label id="lVal">قيمة الخدمة *</label><div class="row"><input id="value" type="number" min="0" step="any"><input id="cur" class="cur" value="ر.س"></div></div>
+   <div><label id="lVis">عدد الزيارات</label><div class="row"><input id="visits" type="number" min="0"><select id="visitUnit"></select></div></div>
+   <div class="full"><label id="lCL">لغة العقد</label><div class="seg" id="clangSeg"><button type="button" data-v="ar" class="on">عربي</button><button type="button" data-v="en">English</button><button type="button" data-v="both">عربي + English</button></div></div>
+   <div class="full"><label id="lTheme">تصميم العقد</label><div class="themes" id="themes"></div></div>
+   <div class="full"><label id="lTerms">بنود العقد</label><textarea id="terms"></textarea></div>
+  </div>
+  <div class="actions"><button type="submit" class="btn" id="bSave">💾 حفظ وتحميل PDF</button><button type="button" class="btn alt" id="bPdf">⬇ تحميل PDF فقط</button><button type="button" class="btn gray" id="bPrint">🖨 طباعة</button><button type="reset" class="btn ghost2" id="bReset">مسح</button></div>
+  <p class="hint" id="editHint" hidden></p>
+ </form>
+ <div class="card pv"><h3 class="sec" id="pvT">المعاينة المباشرة</h3><div class="pvBox" id="pvBox"><div class="pvScale" id="pvScale"></div></div></div>
+</div></section>
+
+<section class="tab" id="t-list"><div class="card"><div class="listHead"><h3 class="sec" id="listT">العقود المحفوظة</h3><input id="q" class="search" placeholder="بحث..."><button class="btn alt sm" id="bExport">تصدير نسخة احتياطية</button><label class="btn gray sm" id="bImportL">استيراد<input type="file" id="bImport" accept=".json" hidden></label></div><div id="listBox"></div></div></section>
+
+<section class="tab" id="t-set"><div class="card">
+<h3 class="sec" id="setT">بيانات المؤسسة</h3>
+<div class="grid">
  <div><label id="lOrg">اسم المؤسسة</label><input id="orgName"></div>
  <div><label id="lAddr">العنوان</label><input id="orgAddr"></div>
  <div><label id="lTel">أرقام التواصل</label><input id="orgTel"></div>
  <div><label id="lLogo">اللوقو</label><input id="logoFile" type="file" accept="image/*"><img id="logoPrev" class="logoPrev" alt=""></div>
  <div class="full"><label id="lDef">البنود الافتراضية (تظهر تلقائياً في كل عقد جديد)</label><textarea id="defTerms"></textarea></div>
 </div><div class="actions"><button class="btn" id="bSet">حفظ البيانات</button></div>
-<p class="hint" id="setHint">تُحفظ البيانات على هذا الجهاز فقط.</p></section>
+<p class="hint" id="setHint"></p></div></section>
 </main>
+
+<div class="modal" id="authModal" hidden><div class="box">
+ <h3 id="aT">تسجيل الدخول للمزامنة</h3><p id="aP" class="hint">سجّل دخولك لتظهر عقودك على كل أجهزتك.</p>
+ <button class="btn google" id="gBtn">تسجيل الدخول بحساب Google</button>
+ <div class="or"><span id="aOr">أو بالبريد الإلكتروني</span></div>
+ <input id="aMail" type="email" placeholder="Email"><input id="aPass" type="password" placeholder="Password">
+ <div class="actions"><button class="btn" id="aIn">دخول</button><button class="btn alt" id="aUp">إنشاء حساب</button><button class="btn gray" id="aClose">إغلاق</button></div>
+ <p class="hint" id="aMsg"></p>
+</div></div>
+<div class="toast" id="toast" hidden></div>
 <div id="sheetWrap"><div id="sheet"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script src="app.js"></script>
 </body></html>
