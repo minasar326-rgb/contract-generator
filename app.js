@@ -104,7 +104,7 @@ function renderCharts(){var a=contracts(),en=lang=='en',now=new Date(),M=[],i;
  for(i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);M.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:d.toLocaleDateString(en?'en-US':'ar-EG',{month:'short'}),v:0})}
  a.forEach(function(c){var k=(c.created||c.start||'').slice(0,7);M.forEach(function(m){if(m.k==k)m.v+=Number(c.value||0)})});
  var mx=Math.max.apply(null,M.map(function(m){return m.v}).concat([1])),bw=100/6,s='<svg viewBox="0 0 300 150" class="bars">';
- M.forEach(function(m,j){var h=Math.max(m.v?4:2,m.v/mx*110),x=j*50+10;s+='<rect class="bar" x="'+x+'" y="'+(120-h)+'" width="30" height="'+h+'" rx="8" style="animation-delay:'+(j*70)+'ms"/><text x="'+(x+15)+'" y="141" text-anchor="middle">'+m.l+'</text>'});
+ M.forEach(function(m,j){var h=Math.max(m.v?4:2,m.v/mx*110),x=j*50+10;s+='<rect class="bar" x="'+x+'" y="'+(120-h)+'" width="30" height="'+h+'" rx="'+Math.min(8,h/2)+'" style="animation-delay:'+(j*70)+'ms"/><text x="'+(x+15)+'" y="141" text-anchor="middle">'+m.l+'</text>'});
  $('barC').innerHTML=s+'</svg>';
  var td=new Date().toISOString().slice(0,10),act=0,soon=0,exp=0,up=0;
  a.forEach(function(c){if(c.end&&c.end<td)exp++;else if(c.start&&c.start>td)up++;else{var dd=c.end?(new Date(c.end)-new Date(td))/864e5:999;if(dd<=30)soon++;else act++}});
