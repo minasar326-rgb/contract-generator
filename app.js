@@ -4,17 +4,16 @@ var S=function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null
 var W=function(k,v){localStorage.setItem(k,JSON.stringify(v))};
 var lang=S('lang','ar'),curTheme=S('theme',0),curLay=S('layout',0),clang='ar',editing=null,user=null,db=null,unsub=null;
 var THEMES=[
- {n:'Indigo',c1:'#4f46e5',c2:'#7c3aed',c3:'#f59e0b',soft:'#eef2ff'},
- {n:'Emerald',c1:'#047857',c2:'#0d9488',c3:'#f59e0b',soft:'#ecfdf5'},
- {n:'Sunset',c1:'#e11d48',c2:'#f97316',c3:'#7c3aed',soft:'#fff1f2'},
- {n:'Ocean',c1:'#0369a1',c2:'#06b6d4',c3:'#f43f5e',soft:'#ecfeff'},
- {n:'Royal',c1:'#111827',c2:'#4338ca',c3:'#fbbf24',soft:'#f3f4f6'},
- {n:'Berry',c1:'#9333ea',c2:'#db2777',c3:'#14b8a6',soft:'#fdf4ff'}];
+ {n:'Navy',c1:'#1e3a5f',c2:'#1e3a5f',c3:'#8a6d3b',soft:'#f4f6f8'},
+ {n:'Slate',c1:'#334155',c2:'#334155',c3:'#64748b',soft:'#f1f5f9'},
+ {n:'Forest',c1:'#1f4d3a',c2:'#1f4d3a',c3:'#8a6d3b',soft:'#f2f6f4'},
+ {n:'Burgundy',c1:'#6b2737',c2:'#6b2737',c3:'#8a6d3b',soft:'#f8f3f4'},
+ {n:'Charcoal',c1:'#1f2933',c2:'#1f2933',c3:'#6b7280',soft:'#f3f4f6'}];
 var DEF_AR='يلتزم الطرف الأول بتنفيذ الخدمة الموضحة أعلاه وفق المدة المتفق عليها وبأعلى معايير الجودة.\nيلتزم الطرف الثاني بسداد قيمة الخدمة في المواعيد المتفق عليها.\nتُعتبر بيانات الطرفين سرية ولا يجوز الإفصاح عنها لأي جهة دون موافقة كتابية.\nأي تعديل على هذا العقد لا يُعتد به إلا بموافقة كتابية من الطرفين.';
 var DEF_EN='The First Party shall deliver the service described above within the agreed period and to a high standard of quality.\nThe Second Party shall pay the service value on the agreed dates.\nBoth parties shall keep all shared information confidential.\nAny amendment to this contract is valid only with written consent of both parties.';
 var T={
 ar:{title:'استوديو العقود',sub:'أنشئ عقداً احترافياً في دقيقة',lang:'English',nDash:'لوحة التحكم',nNew:'+ عقد جديد',nList:'العقود المحفوظة',nSet:'بيانات المؤسسة',
- heroT:'أهلاً بك 👋',heroP:'أنشئ، احفظ، وحمّل عقودك بصيغة PDF بتصميم أنيق وألوان تختارها بنفسك. بياناتك تتزامن على كل أجهزتك.',heroBtn:'+ إنشاء عقد جديد',
+ heroT:'أهلاً بك',heroP:'أنشئ، احفظ، وحمّل عقودك بصيغة PDF بتصميم أنيق وألوان تختارها بنفسك. بياناتك تتزامن على كل أجهزتك.',heroBtn:'+ إنشاء عقد جديد',
  recentT:'آخر العقود',fT:'بيانات العقد',pvT:'المعاينة المباشرة',listT:'العقود المحفوظة',setT:'بيانات المؤسسة',
  lCN:'اسم العميل',lCP:'رقم الجوال',lCE:'البريد الإلكتروني',opt:'(اختياري)',lReg:'الرقم الموحد (السجل) *',lNo:'رقم العقد',lSD:'تاريخ بداية العقد *',lED:'تاريخ نهاية العقد *',lSv:'اسم الخدمة *',lVal:'قيمة الخدمة *',lVis:'عدد الزيارات',lCL:'لغة العقد',lTheme:'تصميم العقد',lTerms:'بنود العقد',
  bSave:'💾 حفظ وتحميل PDF',bPdf:'⬇ تحميل PDF فقط',bPrint:'🖨 طباعة',bReset:'مسح',
@@ -28,7 +27,7 @@ ar:{title:'استوديو العقود',sub:'أنشئ عقداً احترافي�
  local:'● محلي',cloud:'☁ متزامن',auth:'☁ تسجيل الدخول للمزامنة',out:'خروج',aT:'تسجيل الدخول للمزامنة',aP:'سجّل دخولك لتظهر عقودك على كل أجهزتك.',gBtn:'تسجيل الدخول بحساب Google',aOr:'أو بالبريد الإلكتروني',aIn:'دخول',aUp:'إنشاء حساب',aClose:'إغلاق',
  setHintL:'تُحفظ البيانات على هذا الجهاز. سجّل الدخول لمزامنتها على كل الأجهزة.',setHintC:'بياناتك متزامنة مع حسابك على كل الأجهزة.',editing:'أنت تعدّل العقد رقم ',defTerms:DEF_AR,confirm:'حذف هذا العقد؟',noCloud:'المزامنة غير مفعّلة بعد.'},
 en:{title:'Contract Studio',sub:'Create a professional contract in a minute',lang:'عربي',nDash:'Dashboard',nNew:'+ New contract',nList:'Saved contracts',nSet:'Company details',
- heroT:'Welcome 👋',heroP:'Create, save and download contracts as PDF with an elegant design and colors you choose. Your data syncs across all your devices.',heroBtn:'+ Create new contract',
+ heroT:'Welcome',heroP:'Create, save and download contracts as PDF with an elegant design and colors you choose. Your data syncs across all your devices.',heroBtn:'+ Create new contract',
  recentT:'Latest contracts',fT:'Contract details',pvT:'Live preview',listT:'Saved contracts',setT:'Company details',
  lCN:'Client name',lCP:'Mobile number',lCE:'Email',opt:'(optional)',lReg:'Unified number (registry) *',lNo:'Contract no.',lSD:'Contract start date *',lED:'Contract end date *',lSv:'Service name *',lVal:'Service value *',lVis:'Number of visits',lCL:'Contract language',lTheme:'Contract design',lTerms:'Contract terms',
  bSave:'💾 Save & download PDF',bPdf:'⬇ Download PDF only',bPrint:'🖨 Print',bReset:'Clear',
@@ -45,12 +44,13 @@ function t(){return T[lang]}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(m){var e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){e.hidden=true},3000)}
 /* ---------- storage (local cache + optional Firebase) ---------- */
-function contracts(){return S('contracts',[])}
+var ADMIN=false,ADM=[],ORGS=[],OWNER='minasar326@gmail.com',PINH='0491716f989de4d6766670bc28671a5145baf9703d5e2ec5a7cc13f079f37e3a';
+function contracts(){return ADMIN?ADM:S('contracts',[])}
 function settings(){var d={orgName:'',orgAddr:'',orgTel:'',logo:'',defTerms:''};var s=S('settings',d);if(!s.defTerms)s.defTerms=T[lang].defTerms;return s}
-function saveContracts(a){W('contracts',a)}
-function cloudSaveContract(d){if(user&&db)db.collection('users').doc(user.uid).collection('contracts').doc(String(d.id)).set(d).catch(fail)}
-function cloudDelContract(id){if(user&&db)db.collection('users').doc(user.uid).collection('contracts').doc(String(id)).delete().catch(fail)}
-function cloudSaveSettings(s){if(user&&db)db.collection('users').doc(user.uid).collection('meta').doc('settings').set(s).catch(fail)}
+function saveContracts(a){if(!ADMIN)W('contracts',a)}
+function cloudSaveContract(d){if(user&&db&&!ADMIN)db.collection('users').doc(user.uid).collection('contracts').doc(String(d.id)).set(d).catch(fail)}
+function cloudDelContract(id){if(user&&db&&!ADMIN)db.collection('users').doc(user.uid).collection('contracts').doc(String(id)).delete().catch(fail)}
+function cloudSaveSettings(s){if(user&&db&&!ADMIN)db.collection('users').doc(user.uid).collection('meta').doc('settings').set(Object.assign({},s,{ownerUid:user.uid,email:user.email||''})).catch(fail)}
 function fail(e){toast('⚠ '+(e&&e.message||e))}
 /* ---------- helpers ---------- */
 function fmtNum(n){return Number(n||0).toLocaleString('en-US')}
@@ -60,7 +60,7 @@ function data(){return{id:editing?editing.id:Date.now(),no:$('no').value||nextNo
  start:$('start').value,end:$('end').value,service:$('service').value.trim(),value:$('value').value,cur:$('cur').value.trim(),visits:$('visits').value,visitUnit:$('visitUnit').value,clang:clang,theme:curTheme,layout:curLay,terms:$('terms').value.trim(),created:editing?editing.created:new Date().toISOString().slice(0,10)}}
 function missing(d){var m=[],x=t();if(!d.reg)m.push(x.lReg.replace(' *',''));if(!d.start)m.push(x.lSD.replace(' *',''));if(!d.end)m.push(x.lED.replace(' *',''));if(!d.service)m.push(x.lSv.replace(' *',''));if(!d.value)m.push(x.lVal.replace(' *',''));return m}
 /* ---------- contract sheet ---------- */
-function sheetHTML(d,L,ph){var x=T[L],s=settings(),th=THEMES[d.theme||0]||THEMES[0],dir=L=='ar'?'rtl':'ltr',P=function(v){return esc(v||(ph?'—':''))};
+function sheetHTML(d,L,ph){var x=T[L],s=(ADMIN&&d._uid&&ORGS.filter(function(o){return o._uid==d._uid})[0])||settings(),th=THEMES[d.theme||0]||THEMES[0],dir=L=='ar'?'rtl':'ltr',P=function(v){return esc(v||(ph?'—':''))};
  var terms=(d.terms||'').split(/\n+/).map(function(l){return l.replace(/^\s*\d+[\.\-\)]\s*/,'').trim()}).filter(Boolean);
  var chips='',n=parseInt(d.visits)||0;if(n>0&&d.start){var a=[];for(var i=0;i<Math.min(n,30);i++){var dt=addStep(d.start,i,d.visitUnit);if(dt)a.push('<span class="chip">'+x.visit+' '+(i+1)+' · '+dt+'</span>')}chips=a.join('')+(n>30?'<span class="chip">+'+(n-30)+'</span>':'')}
  var logo=s.logo?'<img src="'+s.logo+'">':'<span>'+esc((s.orgName||'C').trim().charAt(0).toUpperCase())+'</span>';
@@ -96,9 +96,9 @@ function setLang(l){lang=l;W('lang',l);document.documentElement.lang=l;document.
  if(!editing||!$('terms').value)$('terms').value=settings().defTerms;
  renderAll()}
 function badge(){var b=$('syncBadge');b.className='badge '+(user?'on':'off');b.textContent=user?t().cloud:t().local}
-var LAYS=['كلاسيك ملوّن','أنيق ذهبي','داكن عصري','ناعم'];
+var LAYS=['رسمي','بإطار','بسيط','رأس ملوّن خفيف'];
 function layoutsUI(){var b=$('layouts');if(!b)return;b.innerHTML='';LAYS.forEach(function(n,i){var e=document.createElement('button');e.type='button';e.className='lay'+(i==curLay?' on':'');e.textContent=n;e.onclick=function(){curLay=i;W('layout',i);layoutsUI();livePreview()};b.appendChild(e)})}
-function themesUI(){layoutsUI();var b=$('themes');b.innerHTML='';THEMES.forEach(function(th,i){var e=document.createElement('div');e.className='th'+(i==curTheme?' on':'');e.title=th.n;e.style.background='linear-gradient(120deg,'+th.c1+','+th.c2+' 60%,'+th.c3+')';e.onclick=function(){curTheme=i;W('theme',i);themesUI();livePreview()};b.appendChild(e)})}
+function themesUI(){layoutsUI();var b=$('themes');b.innerHTML='';THEMES.forEach(function(th,i){var e=document.createElement('div');e.className='th'+(i==curTheme?' on':'');e.title=th.n;e.style.background=th.c1;e.onclick=function(){curTheme=i;W('theme',i);themesUI();livePreview()};b.appendChild(e)})}
 
 function renderCharts(){var a=contracts(),en=lang=='en',now=new Date(),M=[],i;
  for(i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);M.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:d.toLocaleDateString(en?'en-US':'ar-EG',{month:'short'}),v:0})}
@@ -108,14 +108,14 @@ function renderCharts(){var a=contracts(),en=lang=='en',now=new Date(),M=[],i;
  $('barC').innerHTML=s+'</svg>';
  var td=new Date().toISOString().slice(0,10),act=0,soon=0,exp=0,up=0;
  a.forEach(function(c){if(c.end&&c.end<td)exp++;else if(c.start&&c.start>td)up++;else{var dd=c.end?(new Date(c.end)-new Date(td))/864e5:999;if(dd<=30)soon++;else act++}});
- var L=en?['Active','Ending soon','Upcoming','Expired']:['ساري','ينتهي قريباً','قادم','منتهي'],C=['#a78bfa','#fbbf24','#f472b6','#f87171'],V=[act,soon,up,exp],T=V.reduce(function(p,q){return p+q},0),R=44,CI=2*Math.PI*R,off=0;
- var ds='<div class="donw"><svg viewBox="0 0 120 120" class="don"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#ffffff14" stroke-width="16"/>';
+ var L=en?['Active','Ending soon','Upcoming','Expired']:['ساري','ينتهي قريباً','قادم','منتهي'],C=['#1e3a5f','#8a6d3b','#64748b','#a8b2bf'],V=[act,soon,up,exp],T=V.reduce(function(p,q){return p+q},0),R=44,CI=2*Math.PI*R,off=0;
+ var ds='<div class="donw"><svg viewBox="0 0 120 120" class="don"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#e5e8ec" stroke-width="16"/>';
  if(T)V.forEach(function(v,j){if(!v)return;var len=v/T*CI;ds+='<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+C[j]+'" stroke-width="16" stroke-dasharray="'+len+' '+(CI-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 60 60)"/>';off+=len});
  ds+='<text x="60" y="66" text-anchor="middle" class="dt">'+T+'</text></svg><ul class="leg">'+L.map(function(n,j){return'<li><i style="background:'+C[j]+'"></i>'+n+' <b>'+V[j]+'</b></li>'}).join('')+'</ul></div>';
  $('donC').innerHTML=ds;
  $('chT1').textContent=en?'Contract value · last 6 months':'قيمة العقود · آخر 6 أشهر';$('chT2').textContent=en?'Contract status':'حالة العقود'}
 function renderStats(){renderCharts();var a=contracts(),x=t(),m=new Date().toISOString().slice(0,7),tot=a.reduce(function(s,c){return s+Number(c.value||0)},0),vis=a.reduce(function(s,c){return s+(parseInt(c.visits)||0)},0),mo=a.filter(function(c){return (c.created||'').slice(0,7)==m}).length;
- var cs=['#4f46e5','#f59e0b','#10b981','#ec4899'],v=[a.length,fmtNum(tot),mo,vis];
+ var cs=['#1e3a5f','#1e3a5f','#1e3a5f','#1e3a5f'],v=[a.length,fmtNum(tot),mo,vis];
  $('stats').innerHTML=x.st.map(function(n,i){return'<div class="stat" style="--c:'+cs[i]+'"><em>'+['📄','💰','📅','🔧'][i]+'</em><b>'+v[i]+'</b><span>'+n+'</span></div>'}).join('')}
 function rows(a){var x=t();return a.length?'<table class="lt"><tr>'+x.cols.map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr>'+a.map(function(d){return'<tr><td><span class="pill">'+esc(d.no||'')+'</span></td><td>'+esc(d.clientName||'-')+'</td><td>'+esc(d.service)+'</td><td><b>'+esc(fmtNum(d.value)+' '+d.cur)+'</b></td><td>'+esc(d.start+' → '+d.end)+'</td><td style="white-space:nowrap"><button class="btn sm" data-dl="'+d.id+'">'+x.dl+'</button> <button class="btn sm alt" data-ed="'+d.id+'">'+x.edit+'</button> <button class="btn sm red" data-del="'+d.id+'">'+x.del+'</button></td></tr>'}).join('')+'</table>':'<div class="empty">'+x.noList+'</div>'}
 function renderAll(){renderStats();var a=contracts();$('recent').innerHTML='<div class="card">'+rows(a.slice(0,5))+'</div>';renderList();themesUI();livePreview();loadSettings()}
@@ -132,7 +132,7 @@ document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function
 $('heroBtn').onclick=function(){resetForm();show('new')};
 document.querySelectorAll('#clangSeg button').forEach(function(b){b.onclick=function(){clang=b.dataset.v;segUI();livePreview()}});
 $('f').addEventListener('input',livePreview);$('f').addEventListener('change',livePreview);window.addEventListener('resize',livePreview);
-function resetForm(){editing=null;$('f').reset();$('editHint').hidden=true;$('cur').value=lang=='ar'?'ر.س':'SAR';$('terms').value=settings().defTerms;$('no').value=nextNo();clang='ar';segUI();livePreview()}
+function resetForm(){editing=null;$('f').reset();$('editHint').hidden=true;$('cur').value=lang=='ar'?'ر.س':'SAR';$('terms').value=settings().defTerms;if(!ADMIN&&!location.hash)show('new');$('no').value=nextNo();clang='ar';segUI();livePreview()}
 $('f').onreset=function(){setTimeout(resetForm,0)};
 function saveCurrent(){var d=data(),m=missing(d);if(m.length){toast(t().need+m.join('، '));return null}
  var a=contracts().filter(function(c){return c.id!=d.id});a.unshift(d);saveContracts(a);cloudSaveContract(d);editing=null;return d}
@@ -151,7 +151,7 @@ $('langBtn').onclick=function(){setLang(lang=='ar'?'en':'ar')};
 /* ---------- Firebase auth + sync ---------- */
 var CFG=window.FIREBASE_CONFIG;
 if(CFG&&window.firebase){try{firebase.initializeApp(CFG);db=firebase.firestore();firebase.auth().onAuthStateChanged(onUser)}catch(e){console.error(e)}}
-function onUser(u){user=u;if(unsub){unsub();unsub=null}$('authBtn').textContent=u?t().out+' ('+(u.email||'')+')':t().auth;badge();$('setHint').textContent=u?t().setHintC:t().setHintL;if(!u)return;
+function onUser(u){user=u;if(unsub){unsub();unsub=null}$('authBtn').textContent=u?t().out+' ('+(u.email||'')+')':t().auth;badge();$('setHint').textContent=u?t().setHintC:t().setHintL;if(ADMIN){adminLoad();return}if(!u)return;
  var base=db.collection('users').doc(u.uid);
  base.collection('meta').doc('settings').get().then(function(s){if(s.exists)W('settings',s.data());else cloudSaveSettings(settings());loadSettings();livePreview()}).catch(fail);
  var first=true;unsub=base.collection('contracts').onSnapshot(function(q){var cloud=[];q.forEach(function(d){cloud.push(d.data())});
@@ -163,6 +163,22 @@ function authDone(){$('authModal').hidden=true;$('aMsg').textContent=''}
 $('gBtn').onclick=function(){firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(authDone).catch(function(e){$('aMsg').textContent=e.message})};
 $('aIn').onclick=function(){firebase.auth().signInWithEmailAndPassword($('aMail').value,$('aPass').value).then(authDone).catch(function(e){$('aMsg').textContent=e.message})};
 $('aUp').onclick=function(){firebase.auth().createUserWithEmailAndPassword($('aMail').value,$('aPass').value).then(authDone).catch(function(e){$('aMsg').textContent=e.message})};
+
+/* ---------- private admin (hidden route #admin) ---------- */
+function sha(x){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(v){return v.toString(16).padStart(2,'0')}).join('')})}
+function adminStart(){
+ var p=prompt('رمز الدخول / Access code');if(p==null){location.hash='';return}
+ sha(p.trim()).then(function(h){if(h!==PINH){document.body.innerHTML='<p style="font-family:Cairo,Arial;text-align:center;margin-top:40vh;color:#667085">رمز غير صحيح</p>';return}
+  ADMIN=true;document.body.classList.add('admin');if(unsub){unsub();unsub=null}
+  show('dash');$('heroT').textContent='لوحة المالك';$('heroP').textContent='كل العقود وبيانات المؤسسات. للعرض والتحميل فقط، ولا يراها أي زائر.';$('heroBtn').hidden=true;
+  if(user&&user.email===OWNER)adminLoad();else{$('authModal').hidden=false;$('aP').textContent='سجّل الدخول بحساب المالك لعرض البيانات.';toast('سجّل الدخول بحساب المالك')}renderAll()})}
+function adminLoad(){
+ if(!user||user.email!==OWNER){toast('هذا الحساب غير مصرّح له بلوحة المالك');ADM=[];ORGS=[];renderAll();return}
+ db.collectionGroup('contracts').get().then(function(q){ADM=[];q.forEach(function(d){var c=d.data();c._uid=d.ref.parent.parent.id;ADM.push(c)});ADM.sort(function(a,b){return b.id-a.id});renderAll()}).catch(fail);
+ db.collectionGroup('meta').get().then(function(q){ORGS=[];q.forEach(function(d){if(d.id=='settings'){var o=d.data();o._uid=d.ref.parent.parent.id;ORGS.push(o)}});renderOrgs()}).catch(fail)}
+function renderOrgs(){var a=ORGS.filter(function(o){return o.orgName||o.orgTel||o.orgAddr});$('orgBox').innerHTML=a.length?'<table class="lt"><tr><th>المؤسسة</th><th>العنوان</th><th>التواصل</th><th>الحساب</th><th>عدد العقود</th></tr>'+a.map(function(o){var n=ADM.filter(function(c){return c._uid==o._uid}).length;return'<tr><td><b>'+esc(o.orgName||'-')+'</b></td><td>'+esc(o.orgAddr||'')+'</td><td>'+esc(o.orgTel||'')+'</td><td>'+esc(o.email||'')+'</td><td>'+n+'</td></tr>'}).join('')+'</table>':'<div class="empty">لا توجد بيانات مؤسسات بعد</div>'}
+if(location.hash=='#admin')adminStart();
+window.addEventListener('hashchange',function(){if((location.hash=='#admin')!==ADMIN)location.reload()});
 /* init */
-$('no').value=nextNo();$('cur').value=lang=='ar'?'ر.س':'SAR';setLang(lang);if(location.hash=='#new')show('new');if(location.hash=='#list')show('list');
+if(!ADMIN&&!location.hash)show('new');$('no').value=nextNo();$('cur').value=lang=='ar'?'ر.س':'SAR';setLang(lang);if(location.hash=='#new')show('new');if(location.hash=='#list')show('list');
 })();
