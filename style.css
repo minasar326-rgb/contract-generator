@@ -137,3 +137,33 @@ table.lt{width:100%;border-collapse:collapse;margin-top:14px}
 .admin #nNew,.admin #nSet,.admin #heroBtn,.admin .listHead .btn,.admin [data-ed],.admin [data-del]{display:none!important}
 body:not(.admin) #t-dash{display:none!important}
 .admin #t-orgs.on{display:block}
+/* ---- polish ---- */
+body{background:linear-gradient(#f7f8fa,#f1f3f6) fixed;letter-spacing:.1px}
+.top{box-shadow:0 1px 0 var(--line),0 4px 14px #1f29330a;position:sticky;top:0;z-index:20}
+
+.brand h1{letter-spacing:.2px}
+.card,.gc,.stat{box-shadow:0 1px 2px #1f29330d,0 8px 24px #1f29330a}
+.card{padding:26px}
+.sec{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.hero{background:linear-gradient(135deg,#1e3a5f,#27496f);box-shadow:0 8px 24px #1e3a5f2e}
+input,select,textarea{min-height:44px;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#b9c2cd}
+.btn{min-height:42px;transition:background .15s,box-shadow .15s}
+.btn:hover{box-shadow:0 4px 12px #1e3a5f33}
+.btn.sm{min-height:34px}
+.ghost{min-height:38px}
+.lt td,.lt th{padding:12px 10px}
+.stat b{font-size:28px}
+.gate{position:fixed;inset:0;z-index:80;background:linear-gradient(160deg,#f7f8fa,#e9edf2);display:grid;place-items:center;padding:20px;overflow:auto}
+.gate[hidden]{display:none}
+.gbox{width:min(560px,100%);background:#fff;border:1px solid var(--line);border-radius:12px;padding:34px 30px;text-align:center;box-shadow:0 20px 50px #1f293314}
+.glogo{width:54px;height:54px;border-radius:10px;background:var(--p);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700;margin:0 auto 14px}
+.gbox h2{margin:0 0 6px;font-size:24px;color:var(--p)}
+.gbox p{margin:0 0 22px;color:var(--mut)}
+.gopts{display:grid;gap:12px}
+.gopt{font-family:inherit;text-align:start;border:1px solid var(--line);background:#fff;border-radius:10px;padding:16px 18px;cursor:pointer;display:grid;gap:4px;transition:border-color .15s,box-shadow .15s,background .15s}
+.gopt b{font-size:17px;color:var(--p)}
+.gopt span{font-size:13.5px;color:var(--mut);line-height:1.7}
+.gopt:hover{border-color:var(--p);box-shadow:0 6px 18px #1e3a5f1f;background:#f8fafc}
+.gopt.alt{border-inline-start:4px solid var(--p)}
+@media(max-width:700px){.tabs{top:auto;position:static}.top{position:static}.gbox{padding:26px 18px}.top{gap:8px}}
