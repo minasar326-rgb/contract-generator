@@ -132,7 +132,7 @@ document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function
 $('heroBtn').onclick=function(){resetForm();show('new')};
 document.querySelectorAll('#clangSeg button').forEach(function(b){b.onclick=function(){clang=b.dataset.v;segUI();livePreview()}});
 $('f').addEventListener('input',livePreview);$('f').addEventListener('change',livePreview);window.addEventListener('resize',livePreview);
-function resetForm(){editing=null;$('f').reset();$('editHint').hidden=true;$('cur').value=lang=='ar'?'ر.س':'SAR';$('terms').value=settings().defTerms;if(!ADMIN&&!location.hash)show('new');$('no').value=nextNo();clang='ar';segUI();livePreview()}
+function resetForm(){editing=null;$('f').reset();$('editHint').hidden=true;$('cur').value=lang=='ar'?'ر.س':'SAR';$('terms').value=settings().defTerms;$('no').value=nextNo();clang='ar';segUI();livePreview()}
 $('f').onreset=function(){setTimeout(resetForm,0)};
 function saveCurrent(){var d=data(),m=missing(d);if(m.length){toast(t().need+m.join('، '));return null}
  var a=contracts().filter(function(c){return c.id!=d.id});a.unshift(d);saveContracts(a);cloudSaveContract(d);editing=null;return d}
@@ -151,7 +151,7 @@ $('langBtn').onclick=function(){setLang(lang=='ar'?'en':'ar')};
 /* ---------- Firebase auth + sync ---------- */
 var CFG=window.FIREBASE_CONFIG;
 if(CFG&&window.firebase){try{firebase.initializeApp(CFG);db=firebase.firestore();firebase.auth().onAuthStateChanged(onUser)}catch(e){console.error(e)}}
-function onUser(u){user=u;if(unsub){unsub();unsub=null}$('authBtn').textContent=u?t().out+' ('+(u.email||'')+')':t().auth;badge();$('setHint').textContent=u?t().setHintC:t().setHintL;if(ADMIN){adminLoad();return}if(!u)return;
+function onUser(u){user=u;if(unsub){unsub();unsub=null}$('authBtn').textContent=u?t().out+' ('+(u.email||'')+')':t().auth;badge();$('setHint').textContent=u?t().setHintC:t().setHintL;if(ADMIN){if(!u){$('authModal').hidden=false;$('aP').textContent='سجّل الدخول بحساب المسؤول لعرض البيانات.'}else adminLoad();return}if(!u)return;
  var base=db.collection('users').doc(u.uid);
  base.collection('meta').doc('settings').get().then(function(s){if(s.exists)W('settings',s.data());else cloudSaveSettings(settings());loadSettings();livePreview()}).catch(fail);
  var first=true;unsub=base.collection('contracts').onSnapshot(function(q){var cloud=[];q.forEach(function(d){cloud.push(d.data())});
@@ -166,20 +166,30 @@ $('aUp').onclick=function(){firebase.auth().createUserWithEmailAndPassword($('aM
 
 /* ---------- private admin (hidden route #admin) ---------- */
 function sha(x){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(v){return v.toString(16).padStart(2,'0')}).join('')})}
+function enterAdmin(){
+ ADMIN=true;document.body.classList.add('admin');if(unsub){unsub();unsub=null}
+ show('dash');$('heroT').textContent='لوحة المسؤول';$('heroP').textContent='كل العقود وبيانات المؤسسات. للعرض والتحميل فقط، ولا يراها أي زائر.';$('heroBtn').hidden=true;
+ if(user)adminLoad();
+ renderAll()}
 function adminStart(){
- $('pinModal').hidden=false;$('pinIn').focus();
+ if(S('adminUnlock','')===PINH){W('role','admin');enterAdmin();return}
+ $('pinIn').value='';$('pinMsg').textContent='';$('pinModal').hidden=false;setTimeout(function(){$('pinIn').focus()},50);
  function go(){sha($('pinIn').value.trim()).then(function(h){if(h!==PINH){$('pinMsg').textContent='رمز غير صحيح';return}
-  $('pinModal').hidden=true;ADMIN=true;document.body.classList.add('admin');if(unsub){unsub();unsub=null}
-  show('dash');$('heroT').textContent='لوحة المالك';$('heroP').textContent='كل العقود وبيانات المؤسسات. للعرض والتحميل فقط، ولا يراها أي زائر.';$('heroBtn').hidden=true;
-  if(user&&user.email===OWNER)adminLoad();else{$('authModal').hidden=false;$('aP').textContent='سجّل الدخول بحساب المالك لعرض البيانات.'}renderAll()})}
- $('pinGo').onclick=go;$('pinIn').onkeydown=function(e){if(e.key=='Enter')go()};$('pinX').onclick=function(){$('pinModal').hidden=true;location.hash=''}}
+  W('adminUnlock',PINH);W('role','admin');$('pinModal').hidden=true;$('gate').hidden=true;enterAdmin()})}
+ $('pinGo').onclick=go;$('pinIn').onkeydown=function(e){if(e.key=='Enter')go()};$('pinX').onclick=function(){$('pinModal').hidden=true}}
+$('gAdmin').onclick=function(){adminStart()};
+$('gClient').onclick=function(){W('role','client');$('gate').hidden=true;show('new')};
+$('roleBtn').onclick=function(){if(ADMIN){localStorage.removeItem('adminUnlock')}localStorage.removeItem('role');location.hash='';location.reload()};
 function adminLoad(){
  if(!user||user.email!==OWNER){toast('هذا الحساب غير مصرّح له بلوحة المالك');ADM=[];ORGS=[];renderAll();return}
  db.collectionGroup('contracts').get().then(function(q){ADM=[];q.forEach(function(d){var c=d.data();c._uid=d.ref.parent.parent.id;ADM.push(c)});ADM.sort(function(a,b){return b.id-a.id});renderAll()}).catch(fail);
  db.collectionGroup('meta').get().then(function(q){ORGS=[];q.forEach(function(d){if(d.id=='settings'){var o=d.data();o._uid=d.ref.parent.parent.id;ORGS.push(o)}});renderOrgs()}).catch(fail)}
 function renderOrgs(){var a=ORGS.filter(function(o){return o.orgName||o.orgTel||o.orgAddr});$('orgBox').innerHTML=a.length?'<table class="lt"><tr><th>المؤسسة</th><th>العنوان</th><th>التواصل</th><th>الحساب</th><th>عدد العقود</th></tr>'+a.map(function(o){var n=ADM.filter(function(c){return c._uid==o._uid}).length;return'<tr><td><b>'+esc(o.orgName||'-')+'</b></td><td>'+esc(o.orgAddr||'')+'</td><td>'+esc(o.orgTel||'')+'</td><td>'+esc(o.email||'')+'</td><td>'+n+'</td></tr>'}).join('')+'</table>':'<div class="empty">لا توجد بيانات مؤسسات بعد</div>'}
-if(location.hash=='#admin')adminStart();
-window.addEventListener('hashchange',function(){if((location.hash=='#admin')!==ADMIN)location.reload()});
 /* init */
-if(!ADMIN&&!location.hash)show('new');$('no').value=nextNo();$('cur').value=lang=='ar'?'ر.س':'SAR';setLang(lang);if(location.hash=='#new')show('new');if(location.hash=='#list')show('list');
+$('no').value=nextNo();$('cur').value=lang=='ar'?'ر.س':'SAR';setLang(lang);var role=S('role',null);
+if(location.hash=='#admin'){$('gate').hidden=false;adminStart()}
+else if(role=='admin'&&S('adminUnlock','')===PINH){$('gate').hidden=true;enterAdmin()}
+else if(role=='client'){$('gate').hidden=true;show('new')}
+else{$('gate').hidden=false;show('new')}
+window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 })();
