@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منشئ العقود الاحترافي | Contract Studio</title>
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#1e3a5f">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="bg"><i></i><i></i><i></i></div>
 <header class="top">
-  <div class="brand"><span class="logo">✦</span><div><h1 id="appTitle">استوديو العقود</h1><small id="appSub">أنشئ عقداً احترافياً في دقيقة</small></div></div>
+  <div class="brand"><span class="logo">C</span><div><h1 id="appTitle">استوديو العقود</h1><small id="appSub">أنشئ عقداً احترافياً في دقيقة</small></div></div>
   <div class="tools">
     <span id="syncBadge" class="badge off">● محلي</span>
     <button id="authBtn" class="ghost">☁ تسجيل الدخول للمزامنة</button>
@@ -17,14 +17,15 @@
   </div>
 </header>
 <nav class="tabs" id="tabs">
-  <button data-t="dash" class="on" id="nDash">لوحة التحكم</button>
+  <button data-t="dash" id="nDash">لوحة التحكم</button>
   <button data-t="new" id="nNew">+ عقد جديد</button>
   <button data-t="list" id="nList">العقود المحفوظة</button>
   <button data-t="set" id="nSet">بيانات المؤسسة</button>
+  <button data-t="orgs" id="nOrgs">المؤسسات</button>
 </nav>
 <main>
-<section class="tab on" id="t-dash">
-  <div class="hero"><div><h2 id="heroT">أهلاً بك 👋</h2><p id="heroP">أنشئ، احفظ، وحمّل عقودك بصيغة PDF بتصميم أنيق وألوان تختارها بنفسك.</p><button class="btn big" id="heroBtn">+ إنشاء عقد جديد</button></div><div class="heroArt"><div class="paper"><b></b><b></b><b></b><b class="s"></b></div><div class="paper p2"><b></b><b></b><b class="s"></b></div></div></div>
+<section class="tab" id="t-dash">
+  <div class="hero"><div><h2 id="heroT">أهلاً بك</h2><p id="heroP">أنشئ، احفظ، وحمّل عقودك بصيغة PDF بتصميم أنيق وألوان تختارها بنفسك.</p><button class="btn big" id="heroBtn">+ إنشاء عقد جديد</button></div></div>
   <div class="stats" id="stats"></div>
   <div class="charts"><div class="gc"><h3 class="sec" id="chT1">قيمة العقود · آخر 6 أشهر</h3><div id="barC"></div></div><div class="gc"><h3 class="sec" id="chT2">حالة العقود</h3><div id="donC"></div></div></div>
   <h3 class="sec" id="recentT">آخر العقود</h3><div id="recent"></div>
@@ -67,6 +68,7 @@
  <div class="full"><label id="lDef">البنود الافتراضية (تظهر تلقائياً في كل عقد جديد)</label><textarea id="defTerms"></textarea></div>
 </div><div class="actions"><button class="btn" id="bSet">حفظ البيانات</button></div>
 <p class="hint" id="setHint"></p></div></section>
+<section class="tab" id="t-orgs"><div class="card"><h3 class="sec">المؤسسات وبياناتها</h3><div id="orgBox"></div></div></section>
 </main>
 
 <div class="modal" id="authModal" hidden><div class="box">
