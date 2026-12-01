@@ -8,12 +8,19 @@
 </head>
 <body>
 <div class="bg"><i></i><i></i><i></i></div>
+<div id="gate" class="gate" hidden><div class="gbox">
+ <div class="glogo">C</div><h2>استوديو العقود</h2><p>اختر نوع الدخول للمتابعة</p>
+ <div class="gopts">
+  <button class="gopt" id="gClient"><b>دخول العميل</b><span>إنشاء عقدك وتحميله، وتشاهد عقودك أنت فقط</span></button>
+  <button class="gopt alt" id="gAdmin"><b>دخول المسؤول</b><span>لوحة خاصة بكل العقود وبيانات المؤسسات، برمز دخول وحساب Google</span></button>
+ </div></div></div>
 <header class="top">
   <div class="brand"><span class="logo">C</span><div><h1 id="appTitle">استوديو العقود</h1><small id="appSub">أنشئ عقداً احترافياً في دقيقة</small></div></div>
   <div class="tools">
     <span id="syncBadge" class="badge off">● محلي</span>
     <button id="authBtn" class="ghost">☁ تسجيل الدخول للمزامنة</button>
     <button id="langBtn" class="ghost">English</button>
+    <button id="roleBtn" class="ghost">تغيير نوع الدخول</button>
   </div>
 </header>
 <nav class="tabs" id="tabs">
