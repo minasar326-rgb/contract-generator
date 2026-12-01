@@ -167,11 +167,12 @@ $('aUp').onclick=function(){firebase.auth().createUserWithEmailAndPassword($('aM
 /* ---------- private admin (hidden route #admin) ---------- */
 function sha(x){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(v){return v.toString(16).padStart(2,'0')}).join('')})}
 function adminStart(){
- var p=prompt('رمز الدخول / Access code');if(p==null){location.hash='';return}
- sha(p.trim()).then(function(h){if(h!==PINH){document.body.innerHTML='<p style="font-family:Cairo,Arial;text-align:center;margin-top:40vh;color:#667085">رمز غير صحيح</p>';return}
-  ADMIN=true;document.body.classList.add('admin');if(unsub){unsub();unsub=null}
+ $('pinModal').hidden=false;$('pinIn').focus();
+ function go(){sha($('pinIn').value.trim()).then(function(h){if(h!==PINH){$('pinMsg').textContent='رمز غير صحيح';return}
+  $('pinModal').hidden=true;ADMIN=true;document.body.classList.add('admin');if(unsub){unsub();unsub=null}
   show('dash');$('heroT').textContent='لوحة المالك';$('heroP').textContent='كل العقود وبيانات المؤسسات. للعرض والتحميل فقط، ولا يراها أي زائر.';$('heroBtn').hidden=true;
-  if(user&&user.email===OWNER)adminLoad();else{$('authModal').hidden=false;$('aP').textContent='سجّل الدخول بحساب المالك لعرض البيانات.';toast('سجّل الدخول بحساب المالك')}renderAll()})}
+  if(user&&user.email===OWNER)adminLoad();else{$('authModal').hidden=false;$('aP').textContent='سجّل الدخول بحساب المالك لعرض البيانات.'}renderAll()})}
+ $('pinGo').onclick=go;$('pinIn').onkeydown=function(e){if(e.key=='Enter')go()};$('pinX').onclick=function(){$('pinModal').hidden=true;location.hash=''}}
 function adminLoad(){
  if(!user||user.email!==OWNER){toast('هذا الحساب غير مصرّح له بلوحة المالك');ADM=[];ORGS=[];renderAll();return}
  db.collectionGroup('contracts').get().then(function(q){ADM=[];q.forEach(function(d){var c=d.data();c._uid=d.ref.parent.parent.id;ADM.push(c)});ADM.sort(function(a,b){return b.id-a.id});renderAll()}).catch(fail);
