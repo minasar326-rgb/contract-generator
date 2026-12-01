@@ -128,7 +128,7 @@ table.lt{width:100%;border-collapse:collapse;margin-top:14px}
 /* layout 3: tinted header */
 .sheet.lay3 .band{background:var(--soft);border-bottom:0;border-inline-start:6px solid var(--c1);margin-bottom:22px}
 .sheet.lay3 .foot{height:6px}
-@media(max-width:1000px){.split{grid-template-columns:1fr}.pv{position:static}.hero{flex-direction:column;align-items:flex-start}}
+@media(max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}.split>*{min-width:0}.pv{position:static}.hero{flex-direction:column;align-items:flex-start}}
 @media(max-width:700px){table.lt{display:block;overflow-x:auto;white-space:nowrap}.top h1{font-size:16px}.top{padding:10px 14px}.tabs{padding:0 8px}.tabs button{padding:12px 12px;font-size:13.5px}main{padding:16px 14px 40px}.charts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.search{width:100%}.hero{padding:20px}.hero h2{font-size:20px}}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0}}
 /* role separation: visitors never see the owner views */
